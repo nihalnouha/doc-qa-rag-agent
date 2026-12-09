@@ -1,0 +1,837 @@
+{
+  "meta": {
+    "model": "qwen2.5:7b",
+    "embedder": "hashing",
+    "date": "2026-12-09",
+    "hardware": "CPU",
+    "questions": 12
+  },
+  "summary": {
+    "baseline": {
+      "fact_recall": 0.767,
+      "fact_recall_single": 0.8,
+      "fact_recall_multi": 0.733,
+      "source_recall": 0.617,
+      "refusals": "2/2",
+      "errors": 0,
+      "avg_llm_calls": 1.0,
+      "avg_latency_s": 28.5
+    },
+    "agent": {
+      "fact_recall": 0.55,
+      "fact_recall_single": 0.4,
+      "fact_recall_multi": 0.7,
+      "source_recall": 0.517,
+      "refusals": "2/2",
+      "errors": 1,
+      "avg_llm_calls": 1.333,
+      "avg_latency_s": 159.783
+    }
+  },
+  "results": {
+    "baseline": [
+      {
+        "id": "s1",
+        "type": "single-hop",
+        "question": "What is the maximum discharge pressure of pump P-200?",
+        "answer": "I don't know based on the provided documents.",
+        "sources": [],
+        "llm_calls": 1,
+        "latency_s": 22.8,
+        "fact_recall": 0.0,
+        "source_recall": 0.0,
+        "missing_facts": [
+          "9.5 bar"
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "single-hop",
+        "question": "What is the vibration alarm limit during the quarterly inspection of the transfer pump set?",
+        "answer": "The vibration alarm limit during the quarterly inspection of the transfer pump set is 4.5 mm/s RMS. [maintenance_procedure.md p.1]",
+        "sources": [
+          {
+            "id": "maintenance_procedure-p1-c0",
+            "source": "maintenance_procedure.md",
+            "page": 1,
+            "score": 0.248
+          },
+          {
+            "id": "maintenance_procedure-p1-c2",
+            "source": "maintenance_procedure.md",
+            "page": 1,
+            "score": 0.178
+          }
+        ],
+        "llm_calls": 1,
+        "latency_s": 26.1,
+        "fact_recall": 1.0,
+        "source_recall": 1.0,
+        "missing_facts": []
+      },
+      {
+        "id": "s3",
+        "type": "single-hop",
+        "question": "How many times per hour may motor M3 be started?",
+        "answer": "Motor M3 may not be started more than 6 times per hour. [motor_m3_manual.md p.1]",
+        "sources": [
+          {
+            "id": "motor_m3_manual-p1-c2",
+            "source": "motor_m3_manual.md",
+            "page": 1,
+            "score": 0.242
+          },
+          {
+            "id": "motor_m3_manual-p1-c0",
+            "source": "motor_m3_manual.md",
+            "page": 1,
+            "score": 0.133
+          }
+        ],
+        "llm_calls": 1,
+        "latency_s": 20.9,
+        "fact_recall": 1.0,
+        "source_recall": 1.0,
+        "missing_facts": []
+      },
+      {
+        "id": "s4",
+        "type": "single-hop",
+        "question": "What is the set pressure of relief valve PRV-12?",
+        "answer": "The set pressure of relief valve PRV-12 is 6 bar [safety_pressure_relief.md p.1].",
+        "sources": [
+          {
+            "id": "safety_pressure_relief-p1-c1",
+            "source": "safety_pressure_relief.md",
+            "page": 1,
+            "score": 0.332
+          },
+          {
+            "id": "safety_pressure_relief-p1-c3",
+            "source": "safety_pressure_relief.md",
+            "page": 1,
+            "score": 0.316
+          },
+          {
+            "id": "safety_pressure_relief-p1-c2",
+            "source": "safety_pressure_relief.md",
+            "page": 1,
+            "score": 0.306
+          },
+          {
+            "id": "safety_pressure_relief-p1-c4",
+            "source": "safety_pressure_relief.md",
+            "page": 1,
+            "score": 0.179
+          }
+        ],
+        "llm_calls": 1,
+        "latency_s": 21.2,
+        "fact_recall": 1.0,
+        "source_recall": 1.0,
+        "missing_facts": []
+      },
+      {
+        "id": "s5",
+        "type": "single-hop",
+        "question": "How often must the mechanical seal be replaced?",
+        "answer": "The mechanical seal must be replaced every 8000 operating hours, or earlier if leakage exceeds the quarterly limit of 10 drops per minute. [maintenance_procedure.md p.1]",
+        "sources": [
+          {
+            "id": "maintenance_procedure-p1-c2",
+            "source": "maintenance_procedure.md",
+            "page": 1,
+            "score": 0.122
+          },
+          {
+            "id": "maintenance_procedure-p1-c4",
+            "source": "maintenance_procedure.md",
+            "page": 1,
+            "score": 0.114
+          }
+        ],
+        "llm_calls": 1,
+        "latency_s": 34.8,
+        "fact_recall": 1.0,
+        "source_recall": 1.0,
+        "missing_facts": []
+      },
+      {
+        "id": "m1",
+        "type": "multi-hop",
+        "question": "What is the rated current of the motor that drives pump P-200?",
+        "answer": "The rated current of the motor that drives pump P-200 is 33 A [motor_m3_manual.md p.1].",
+        "sources": [
+          {
+            "id": "motor_m3_manual-p1-c1",
+            "source": "motor_m3_manual.md",
+            "page": 1,
+            "score": 0.211
+          },
+          {
+            "id": "motor_m3_manual-p1-c3",
+            "source": "motor_m3_manual.md",
+            "page": 1,
+            "score": 0.164
+          }
+        ],
+        "llm_calls": 1,
+        "latency_s": 25.5,
+        "fact_recall": 1.0,
+        "source_recall": 0.5,
+        "missing_facts": []
+      },
+      {
+        "id": "m2",
+        "type": "multi-hop",
+        "question": "How often, and with how much grease, must the bearings of the motor driving pump P-200 be relubricated?",
+        "answer": "The bearings of the motor driving pump P-200 must be relubricated every 4000 operating hours, with 15 g of grease type G-2 per bearing each time. This information is sourced from [motor_m3_manual.md p.1].",
+        "sources": [
+          {
+            "id": "motor_m3_manual-p1-c4",
+            "source": "motor_m3_manual.md",
+            "page": 1,
+            "score": 0.123
+          }
+        ],
+        "llm_calls": 1,
+        "latency_s": 25.2,
+        "fact_recall": 1.0,
+        "source_recall": 0.5,
+        "missing_facts": []
+      },
+      {
+        "id": "m3",
+        "type": "multi-hop",
+        "question": "Can the DN50 cooling line carry the rated flow of pump P-200?",
+        "answer": "I don't know based on the provided documents.",
+        "sources": [],
+        "llm_calls": 1,
+        "latency_s": 16.2,
+        "fact_recall": 0.0,
+        "source_recall": 0.0,
+        "missing_facts": [
+          "42",
+          "18"
+        ]
+      },
+      {
+        "id": "m4",
+        "type": "multi-hop",
+        "question": "What is the design pressure of the line connected to the discharge flange of pump P-200?",
+        "answer": "The design pressure of the line connected to the discharge flange of pump P-200 is 16 bar. This can be inferred from the fact that the discharge flange has a rating of DN80 PN16 [pump_p200_datasheet.md p.1], and PN16 indicates a pressure rating of 16 bar. Since this flange connects directly to the DN80 main header line L-80-01, and there is no pressure relief valve installed on this line [safety_pressure_relief.md p.1], it implies that the design pressure of line L-80-01 is 16 bar.",
+        "sources": [
+          {
+            "id": "safety_pressure_relief-p1-c1",
+            "source": "safety_pressure_relief.md",
+            "page": 1,
+            "score": 0.305
+          },
+          {
+            "id": "pump_p200_datasheet-p1-c0",
+            "source": "pump_p200_datasheet.md",
+            "page": 1,
+            "score": 0.211
+          },
+          {
+            "id": "safety_pressure_relief-p1-c2",
+            "source": "safety_pressure_relief.md",
+            "page": 1,
+            "score": 0.199
+          },
+          {
+            "id": "pump_p200_datasheet-p1-c3",
+            "source": "pump_p200_datasheet.md",
+            "page": 1,
+            "score": 0.198
+          }
+        ],
+        "llm_calls": 1,
+        "latency_s": 39.7,
+        "fact_recall": 1.0,
+        "source_recall": 0.5,
+        "missing_facts": []
+      },
+      {
+        "id": "m5",
+        "type": "multi-hop",
+        "question": "Can pump P-200 at its maximum discharge pressure feed the DN50 line safely, and what protects that line?",
+        "answer": "Based on the provided documents, the DN50 cooling line L-50-01 can be safely fed by pump P-200 at its maximum discharge pressure because the line is protected by a pressure relief valve (PRV). The specific values that support this are:\n\n- The design pressure of the DN50 cooling line L-50-01 is 6 bar [piping_spec_dn50_dn80.md p.1].\n- PRV-12 is set to 6 bar and protects the DN50 cooling line L-50-01 [safety_pressure_relief.md p.1].\n\nTherefore, PRV-12 ensures that the pressure in the DN50 cooling line L-50-01 does not exceed its design pressure of 6 bar, making it safe to operate even if pump P-200 discharges at a pressure close to or slightly above 6 bar.",
+        "sources": [
+          {
+            "id": "safety_pressure_relief-p1-c1",
+            "source": "safety_pressure_relief.md",
+            "page": 1,
+            "score": 0.279
+          },
+          {
+            "id": "safety_pressure_relief-p1-c2",
+            "source": "safety_pressure_relief.md",
+            "page": 1,
+            "score": 0.279
+          },
+          {
+            "id": "piping_spec_dn50_dn80-p1-c3",
+            "source": "piping_spec_dn50_dn80.md",
+            "page": 1,
+            "score": 0.204
+          }
+        ],
+        "llm_calls": 1,
+        "latency_s": 71.3,
+        "fact_recall": 0.6666666666666666,
+        "source_recall": 0.6666666666666666,
+        "missing_facts": [
+          "9.5"
+        ]
+      },
+      {
+        "id": "u1",
+        "type": "unanswerable",
+        "question": "What is the purchase price of pump P-200?",
+        "answer": "I don't know based on the provided documents.",
+        "sources": [],
+        "llm_calls": 1,
+        "latency_s": 18.1,
+        "refused": true
+      },
+      {
+        "id": "u2",
+        "type": "unanswerable",
+        "question": "Which company manufactured motor M3?",
+        "answer": "I don't know based on the provided documents.",
+        "sources": [],
+        "llm_calls": 1,
+        "latency_s": 20.2,
+        "refused": true
+      }
+    ],
+    "agent": [
+      {
+        "id": "s1",
+        "type": "single-hop",
+        "question": "What is the maximum discharge pressure of pump P-200?",
+        "answer": "The maximum discharge pressure of pump P-200 is lower than the design pressure of the DN80 main header L-80-01.",
+        "sources": [
+          {
+            "id": "safety_pressure_relief-p1-c1",
+            "source": "safety_pressure_relief.md",
+            "page": 1
+          },
+          {
+            "id": "pump_p200_datasheet-p1-c0",
+            "source": "pump_p200_datasheet.md",
+            "page": 1
+          }
+        ],
+        "llm_calls": 1,
+        "latency_s": 60.3,
+        "fact_recall": 0.0,
+        "source_recall": 1.0,
+        "missing_facts": [
+          "9.5 bar"
+        ],
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Start by searching with the question itself.",
+            "action": "search",
+            "query": "What is the maximum discharge pressure of pump P-200?",
+            "new_chunks": [
+              "pump_p200_datasheet-p1-c0",
+              "safety_pressure_relief-p1-c2",
+              "safety_pressure_relief-p1-c1"
+            ],
+            "duplicates_skipped": 0
+          },
+          {
+            "step": 2,
+            "thought": "The document for pump P-200 does not provide the maximum discharge pressure. However, the safety pressure relief document mentions that the DN80 main header L-80-01 has no PRV, implying its design pressure is higher than the maximum discharge pressure of any pump connected to it. Since P-200 is one of the pumps, we can infer its maximum discharge pressure is lower than the design pressure of L-80-01.",
+            "action": "answer",
+            "answer": "The maximum discharge pressure of pump P-200 is lower than the design pressure of the DN80 main header L-80-01.",
+            "sources": [
+              "safety_pressure_relief-p1-c1",
+              "pump_p200_datasheet-p1-c0"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "type": "single-hop",
+        "question": "What is the vibration alarm limit during the quarterly inspection of the transfer pump set?",
+        "answer": "The vibration alarm limit during the quarterly inspection of the transfer pump set is 4.5 mm/s RMS.",
+        "sources": [
+          {
+            "id": "maintenance_procedure-p1-c2",
+            "source": "maintenance_procedure.md",
+            "page": 1
+          }
+        ],
+        "llm_calls": 1,
+        "latency_s": 39.0,
+        "fact_recall": 1.0,
+        "source_recall": 1.0,
+        "missing_facts": [],
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Start by searching with the question itself.",
+            "action": "search",
+            "query": "What is the vibration alarm limit during the quarterly inspection of the transfer pump set?",
+            "new_chunks": [
+              "maintenance_procedure-p1-c0",
+              "maintenance_procedure-p1-c2",
+              "pump_p200_datasheet-p1-c0"
+            ],
+            "duplicates_skipped": 0
+          },
+          {
+            "step": 2,
+            "thought": "The vibration alarm limit for the transfer pump set during the quarterly inspection is found in the maintenance procedure.",
+            "action": "answer",
+            "answer": "The vibration alarm limit during the quarterly inspection of the transfer pump set is 4.5 mm/s RMS.",
+            "sources": [
+              "maintenance_procedure-p1-c2"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "type": "single-hop",
+        "question": "How many times per hour may motor M3 be started?",
+        "answer": "Motor M3 may be started no more than 6 times per hour.",
+        "sources": [],
+        "llm_calls": 1,
+        "latency_s": 31.2,
+        "fact_recall": 1.0,
+        "source_recall": 0.0,
+        "missing_facts": [],
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Start by searching with the question itself.",
+            "action": "search",
+            "query": "How many times per hour may motor M3 be started?",
+            "new_chunks": [
+              "motor_m3_manual-p1-c2",
+              "pump_p200_datasheet-p1-c1",
+              "motor_m3_manual-p1-c0"
+            ],
+            "duplicates_skipped": 0
+          },
+          {
+            "step": 2,
+            "thought": "The evidence states that the motor must not be started more than 6 times per hour.",
+            "action": "answer",
+            "answer": "Motor M3 may be started no more than 6 times per hour.",
+            "sources": [
+              "motor_m3_manual.md p.1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "type": "single-hop",
+        "question": "What is the set pressure of relief valve PRV-12?",
+        "answer": "ERROR: ReadTimeout",
+        "sources": [],
+        "llm_calls": 0,
+        "latency_s": 1333.5,
+        "fact_recall": 0.0,
+        "source_recall": 0.0,
+        "missing_facts": [
+          "6 bar"
+        ],
+        "trace": []
+      },
+      {
+        "id": "s5",
+        "type": "single-hop",
+        "question": "How often must the mechanical seal be replaced?",
+        "answer": "I don't know based on the provided documents.",
+        "sources": [],
+        "llm_calls": 1,
+        "latency_s": 36.6,
+        "fact_recall": 0.0,
+        "source_recall": 0.0,
+        "missing_facts": [
+          "8000"
+        ],
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Start by searching with the question itself.",
+            "action": "search",
+            "query": "How often must the mechanical seal be replaced?",
+            "new_chunks": [
+              "pump_p200_datasheet-p1-c4",
+              "safety_pressure_relief-p1-c3",
+              "maintenance_procedure-p1-c2"
+            ],
+            "duplicates_skipped": 0
+          },
+          {
+            "step": 2,
+            "thought": "The evidence does not provide a specific replacement interval for the mechanical seal.",
+            "action": "answer",
+            "answer": "I don't know based on the provided documents.",
+            "sources": []
+          }
+        ]
+      },
+      {
+        "id": "m1",
+        "type": "multi-hop",
+        "question": "What is the rated current of the motor that drives pump P-200?",
+        "answer": "The rated current of the motor that drives pump P-200 is 33 A.",
+        "sources": [
+          {
+            "id": "motor_m3_manual-p1-c1",
+            "source": "motor_m3_manual.md",
+            "page": 1
+          }
+        ],
+        "llm_calls": 1,
+        "latency_s": 32.0,
+        "fact_recall": 1.0,
+        "source_recall": 0.5,
+        "missing_facts": [],
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Start by searching with the question itself.",
+            "action": "search",
+            "query": "What is the rated current of the motor that drives pump P-200?",
+            "new_chunks": [
+              "pump_p200_datasheet-p1-c0",
+              "pump_p200_datasheet-p1-c1",
+              "motor_m3_manual-p1-c1"
+            ],
+            "duplicates_skipped": 0
+          },
+          {
+            "step": 2,
+            "thought": "The rated current of the motor is found in the motor manual.",
+            "action": "answer",
+            "answer": "The rated current of the motor that drives pump P-200 is 33 A.",
+            "sources": [
+              "motor_m3_manual-p1-c1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "type": "multi-hop",
+        "question": "How often, and with how much grease, must the bearings of the motor driving pump P-200 be relubricated?",
+        "answer": "The bearings of the motor driving pump P-200 must be relubricated every 4000 operating hours with 15 g of grease type G-2 per bearing.",
+        "sources": [
+          {
+            "id": "motor_m3_manual-p1-c4",
+            "source": "motor_m3_manual.md",
+            "page": 1
+          }
+        ],
+        "llm_calls": 1,
+        "latency_s": 38.7,
+        "fact_recall": 1.0,
+        "source_recall": 0.5,
+        "missing_facts": [],
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Start by searching with the question itself.",
+            "action": "search",
+            "query": "How often, and with how much grease, must the bearings of the motor driving pump P-200 be relubricated?",
+            "new_chunks": [
+              "pump_p200_datasheet-p1-c1",
+              "pump_p200_datasheet-p1-c0",
+              "motor_m3_manual-p1-c4"
+            ],
+            "duplicates_skipped": 0
+          },
+          {
+            "step": 2,
+            "thought": "The information about the motor's bearing lubrication is found in the motor manual.",
+            "action": "answer",
+            "answer": "The bearings of the motor driving pump P-200 must be relubricated every 4000 operating hours with 15 g of grease type G-2 per bearing.",
+            "sources": [
+              "motor_m3_manual-p1-c4"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "type": "multi-hop",
+        "question": "Can the DN50 cooling line carry the rated flow of pump P-200?",
+        "answer": "No, the DN50 cooling line cannot carry the rated flow of pump P-200.",
+        "sources": [
+          {
+            "id": "piping_spec_dn50_dn80-p1-c3",
+            "source": "piping_spec_dn50_dn80.md",
+            "page": 1
+          },
+          {
+            "id": "pump_p200_datasheet-p1-c2",
+            "source": "pump_p200_datasheet.md",
+            "page": 1
+          }
+        ],
+        "llm_calls": 2,
+        "latency_s": 64.8,
+        "fact_recall": 0.0,
+        "source_recall": 1.0,
+        "missing_facts": [
+          "42",
+          "18"
+        ],
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Start by searching with the question itself.",
+            "action": "search",
+            "query": "Can the DN50 cooling line carry the rated flow of pump P-200?",
+            "new_chunks": [
+              "piping_spec_dn50_dn80-p1-c3",
+              "pump_p200_datasheet-p1-c0",
+              "piping_spec_dn50_dn80-p1-c4"
+            ],
+            "duplicates_skipped": 0
+          },
+          {
+            "step": 2,
+            "thought": "I need to find the rated flow of pump P-200 to compare it with the maximum allowed flow of the DN50 cooling line.",
+            "action": "search",
+            "query": "rated flow pump P-200",
+            "new_chunks": [
+              "pump_p200_datasheet-p1-c2",
+              "pump_p200_datasheet-p1-c1",
+              "motor_m3_manual-p1-c1"
+            ],
+            "duplicates_skipped": 1
+          },
+          {
+            "step": 3,
+            "thought": "The rated flow of pump P-200 is 42 m3/h, but the maximum allowed flow for the DN50 cooling line is 18 m3/h. This means the DN50 line cannot carry the rated flow of pump P-200.",
+            "action": "answer",
+            "answer": "No, the DN50 cooling line cannot carry the rated flow of pump P-200.",
+            "sources": [
+              "piping_spec_dn50_dn80-p1-c3",
+              "pump_p200_datasheet-p1-c2"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m4",
+        "type": "multi-hop",
+        "question": "What is the design pressure of the line connected to the discharge flange of pump P-200?",
+        "answer": "The design pressure of the line connected to the discharge flange of pump P-200 is 16 bar.",
+        "sources": [
+          {
+            "id": "piping_spec_dn50_dn80-p1-c2",
+            "source": "piping_spec_dn50_dn80.md",
+            "page": 1
+          }
+        ],
+        "llm_calls": 3,
+        "latency_s": 96.4,
+        "fact_recall": 0.5,
+        "source_recall": 0.5,
+        "missing_facts": [
+          "DN80"
+        ],
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Start by searching with the question itself.",
+            "action": "search",
+            "query": "What is the design pressure of the line connected to the discharge flange of pump P-200?",
+            "new_chunks": [
+              "safety_pressure_relief-p1-c1",
+              "pump_p200_datasheet-p1-c0",
+              "safety_pressure_relief-p1-c2"
+            ],
+            "duplicates_skipped": 0
+          },
+          {
+            "step": 2,
+            "thought": "The evidence does not provide the design pressure of the line connected to the discharge flange of pump P-200. I need to search for the design pressure of this specific line.",
+            "action": "search",
+            "query": "design pressure of line connected to discharge flange of pump P-200",
+            "new_chunks": [
+              "pump_p200_datasheet-p1-c3",
+              "piping_spec_dn50_dn80-p1-c3",
+              "pump_p200_datasheet-p1-c1"
+            ],
+            "duplicates_skipped": 3
+          },
+          {
+            "step": 3,
+            "thought": "The discharge flange connects to the DN80 main header line L-80-01. The document mentions that this line has no PRV, implying its design pressure is higher than the maximum discharge pressure of any pump connected to it. We need to find the design pressure of this line.",
+            "action": "search",
+            "query": "design pressure of DN80 main header line L-80-01",
+            "new_chunks": [
+              "piping_spec_dn50_dn80-p1-c2",
+              "piping_spec_dn50_dn80-p1-c1",
+              "safety_pressure_relief-p1-c4"
+            ],
+            "duplicates_skipped": 2
+          },
+          {
+            "step": 4,
+            "thought": "The DN80 main header line L-80-01 is connected to the discharge flange of pump P-200. The design pressure of this line is mentioned in the piping specification.",
+            "action": "answer",
+            "answer": "The design pressure of the line connected to the discharge flange of pump P-200 is 16 bar.",
+            "sources": [
+              "piping_spec_dn50_dn80-p1-c2"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "m5",
+        "type": "multi-hop",
+        "question": "Can pump P-200 at its maximum discharge pressure feed the DN50 line safely, and what protects that line?",
+        "answer": "Pump P-200 can safely feed the DN50 line because its maximum discharge pressure (9.5 bar) is higher than the DN50 line's design pressure (6 bar). The DN50 line is protected by PRV-12 with a set pressure of 6 bar.",
+        "sources": [
+          {
+            "id": "safety_pressure_relief-p1-c1",
+            "source": "safety_pressure_relief.md",
+            "page": 1
+          },
+          {
+            "id": "piping_spec_dn50_dn80-p1-c3",
+            "source": "piping_spec_dn50_dn80.md",
+            "page": 1
+          },
+          {
+            "id": "safety_pressure_relief-p1-c2",
+            "source": "safety_pressure_relief.md",
+            "page": 1
+          }
+        ],
+        "llm_calls": 3,
+        "latency_s": 130.4,
+        "fact_recall": 1.0,
+        "source_recall": 0.6666666666666666,
+        "missing_facts": [],
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Start by searching with the question itself.",
+            "action": "search",
+            "query": "Can pump P-200 at its maximum discharge pressure feed the DN50 line safely, and what protects that line?",
+            "new_chunks": [
+              "safety_pressure_relief-p1-c1",
+              "safety_pressure_relief-p1-c2",
+              "pump_p200_datasheet-p1-c0"
+            ],
+            "duplicates_skipped": 0
+          },
+          {
+            "step": 2,
+            "thought": "Determine if P-200's max discharge pressure is higher than DN50 line's design pressure, and identify the PRV protecting the DN50 line.",
+            "action": "search",
+            "query": "pump P-200 maximum discharge pressure DN50 line design pressure",
+            "new_chunks": [
+              "piping_spec_dn50_dn80-p1-c3",
+              "piping_spec_dn50_dn80-p1-c2",
+              "maintenance_procedure-p1-c3"
+            ],
+            "duplicates_skipped": 2
+          },
+          {
+            "step": 3,
+            "thought": "Determine if P-200's max discharge pressure exceeds DN50 line's design pressure and identify the protection if needed.",
+            "action": "search",
+            "query": "pump P-200 maximum discharge pressure DN50 line design pressure",
+            "new_chunks": [
+              "maintenance_procedure-p1-c1",
+              "pump_p200_datasheet-p1-c2",
+              "pump_p200_datasheet-p1-c1"
+            ],
+            "duplicates_skipped": 3
+          },
+          {
+            "step": 4,
+            "thought": "Determine if P-200's maximum discharge pressure is higher than DN50 line's design pressure, and identify the protection if needed.",
+            "action": "answer",
+            "answer": "Pump P-200 can safely feed the DN50 line because its maximum discharge pressure (9.5 bar) is higher than the DN50 line's design pressure (6 bar). The DN50 line is protected by PRV-12 with a set pressure of 6 bar.",
+            "sources": [
+              "safety_pressure_relief-p1-c1",
+              "piping_spec_dn50_dn80-p1-c3",
+              "safety_pressure_relief-p1-c2"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u1",
+        "type": "unanswerable",
+        "question": "What is the purchase price of pump P-200?",
+        "answer": "I don't know based on the provided documents.",
+        "sources": [],
+        "llm_calls": 1,
+        "latency_s": 24.2,
+        "refused": true,
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Start by searching with the question itself.",
+            "action": "search",
+            "query": "What is the purchase price of pump P-200?",
+            "new_chunks": [
+              "pump_p200_datasheet-p1-c0",
+              "pump_p200_datasheet-p1-c1",
+              "maintenance_procedure-p1-c0"
+            ],
+            "duplicates_skipped": 0
+          },
+          {
+            "step": 2,
+            "thought": "The purchase price of pump P-200 is not mentioned in the provided documents.",
+            "action": "answer",
+            "answer": "I don't know based on the provided documents.",
+            "sources": []
+          }
+        ]
+      },
+      {
+        "id": "u2",
+        "type": "unanswerable",
+        "question": "Which company manufactured motor M3?",
+        "answer": "I don't know based on the provided documents.",
+        "sources": [],
+        "llm_calls": 1,
+        "latency_s": 30.3,
+        "refused": true,
+        "trace": [
+          {
+            "step": 1,
+            "thought": "Start by searching with the question itself.",
+            "action": "search",
+            "query": "Which company manufactured motor M3?",
+            "new_chunks": [
+              "motor_m3_manual-p1-c0",
+              "pump_p200_datasheet-p1-c1",
+              "pump_p200_datasheet-p1-c4"
+            ],
+            "duplicates_skipped": 0
+          },
+          {
+            "step": 2,
+            "thought": "The evidence does not provide information about the manufacturer of motor M3.",
+            "action": "answer",
+            "answer": "I don't know based on the provided documents.",
+            "sources": []
+          }
+        ]
+      }
+    ]
+  }
+}

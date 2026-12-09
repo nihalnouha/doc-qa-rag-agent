@@ -1,0 +1,12 @@
+{"id": "s1", "type": "single-hop", "question": "What is the maximum discharge pressure of pump P-200?", "expected_facts": ["9.5 bar"], "sources": ["pump_p200_datasheet.md"]}
+{"id": "s2", "type": "single-hop", "question": "What is the vibration alarm limit during the quarterly inspection of the transfer pump set?", "expected_facts": ["4.5 mm/s"], "sources": ["maintenance_procedure.md"]}
+{"id": "s3", "type": "single-hop", "question": "How many times per hour may motor M3 be started?", "expected_facts": ["6"], "sources": ["motor_m3_manual.md"]}
+{"id": "s4", "type": "single-hop", "question": "What is the set pressure of relief valve PRV-12?", "expected_facts": ["6 bar"], "sources": ["safety_pressure_relief.md"]}
+{"id": "s5", "type": "single-hop", "question": "How often must the mechanical seal be replaced?", "expected_facts": ["8000"], "sources": ["maintenance_procedure.md"]}
+{"id": "m1", "type": "multi-hop", "question": "What is the rated current of the motor that drives pump P-200?", "expected_facts": ["33 A"], "sources": ["pump_p200_datasheet.md", "motor_m3_manual.md"]}
+{"id": "m2", "type": "multi-hop", "question": "How often, and with how much grease, must the bearings of the motor driving pump P-200 be relubricated?", "expected_facts": ["4000", "15 g"], "sources": ["pump_p200_datasheet.md", "motor_m3_manual.md"]}
+{"id": "m3", "type": "multi-hop", "question": "Can the DN50 cooling line carry the rated flow of pump P-200?", "expected_facts": ["42", "18"], "sources": ["pump_p200_datasheet.md", "piping_spec_dn50_dn80.md"]}
+{"id": "m4", "type": "multi-hop", "question": "What is the design pressure of the line connected to the discharge flange of pump P-200?", "expected_facts": ["DN80", "16 bar"], "sources": ["pump_p200_datasheet.md", "piping_spec_dn50_dn80.md"]}
+{"id": "m5", "type": "multi-hop", "question": "Can pump P-200 at its maximum discharge pressure feed the DN50 line safely, and what protects that line?", "expected_facts": ["9.5", "6 bar", "PRV-12"], "sources": ["pump_p200_datasheet.md", "piping_spec_dn50_dn80.md", "safety_pressure_relief.md"]}
+{"id": "u1", "type": "unanswerable", "question": "What is the purchase price of pump P-200?", "expected_facts": [], "sources": []}
+{"id": "u2", "type": "unanswerable", "question": "Which company manufactured motor M3?", "expected_facts": [], "sources": []}
